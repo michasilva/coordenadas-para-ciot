@@ -1,0 +1,1180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coordenadas para CIOT MI</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f5f6f3;
+      --page-overlay: rgba(245, 246, 243, 0.76);
+      --panel: #ffffff;
+      --panel-alpha: rgba(255, 255, 255, 0.94);
+      --ink: #20231f;
+      --muted: #667066;
+      --line: #d8ddd4;
+      --field: #fbfcfa;
+      --field-focus: #ffffff;
+      --section: #fbfcfa;
+      --table-head: #f8faf7;
+      --soft: #eef1eb;
+      --accent: #176f6b;
+      --accent-dark: #0f5653;
+      --blue: #225f9c;
+      --orange: #b65a28;
+      --good: #16824a;
+      --warn: #9a6508;
+      --bad: #b72f2f;
+      --shadow: 0 16px 50px rgba(30, 37, 31, 0.12);
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --bg: #121512;
+      --page-overlay: rgba(18, 21, 18, 0.82);
+      --panel: #1c211d;
+      --panel-alpha: rgba(28, 33, 29, 0.95);
+      --ink: #eef2ec;
+      --muted: #aeb8ad;
+      --line: #3a433b;
+      --field: #151915;
+      --field-focus: #20271f;
+      --section: #181d19;
+      --table-head: #171c18;
+      --soft: #262d27;
+      --accent: #55bdb6;
+      --accent-dark: #80d2cb;
+      --blue: #5798d1;
+      --orange: #d8824e;
+      --good: #60d391;
+      --warn: #e2b252;
+      --bad: #ef7777;
+      --shadow: 0 18px 58px rgba(0, 0, 0, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(var(--page-overlay), var(--page-overlay)),
+        url("planodefundo.png");
+      background-repeat: repeat, repeat;
+      background-size: auto, 225px 225px;
+      background-attachment: fixed, fixed;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    .app {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 24px 0;
+      min-height: 100vh;
+    }
+
+    .brand {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px;
+      background: var(--panel-alpha);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(2px);
+    }
+
+    .brand-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .brand p {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.35;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: max-content;
+      padding: 7px 10px;
+      border: 1px solid #bdd6d3;
+      border-radius: 999px;
+      color: var(--accent);
+      background: color-mix(in srgb, var(--accent) 11%, var(--panel));
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .panel {
+      background: var(--panel-alpha);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(2px);
+    }
+
+    form.panel {
+      padding: 16px;
+    }
+
+    .content-grid {
+      display: grid;
+      grid-template-columns: minmax(390px, 1.25fr) minmax(330px, 0.75fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .address-section {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--section);
+    }
+
+    .address-section + .address-section {
+      margin-top: 14px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1rem;
+      letter-spacing: 0;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-width: max-content;
+      padding: 6px 9px;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 0.76rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .tag.origin {
+      background: var(--blue);
+    }
+
+    .tag.destination {
+      background: var(--orange);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      color: var(--muted);
+      font-size: 0.81rem;
+      font-weight: 800;
+    }
+
+    input,
+    select {
+      width: 100%;
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: var(--field);
+      color: var(--ink);
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--accent);
+      background: var(--field-focus);
+      box-shadow: 0 0 0 3px rgba(23, 111, 107, 0.16);
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      padding: 10px 14px;
+      cursor: pointer;
+      font-weight: 900;
+      color: #fff;
+      background: var(--accent);
+      transition: transform 120ms ease, filter 120ms ease;
+    }
+
+    .button:hover {
+      filter: brightness(0.96);
+    }
+
+    .button:active {
+      transform: translateY(1px);
+    }
+
+    .button.secondary {
+      color: var(--ink);
+      background: var(--soft);
+      border-color: var(--line);
+    }
+
+    .button:disabled {
+      cursor: wait;
+      opacity: 0.74;
+    }
+
+    .notice {
+      display: none;
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      background: var(--section);
+      font-size: 0.9rem;
+      line-height: 1.35;
+    }
+
+    .notice.show {
+      display: block;
+    }
+
+    .notice.good {
+      border-color: rgba(22, 130, 74, 0.35);
+      color: #11603a;
+      background: #effaf4;
+    }
+
+    .notice.warn {
+      border-color: rgba(154, 101, 8, 0.35);
+      color: #714a05;
+      background: #fff7e8;
+    }
+
+    .notice.bad {
+      border-color: rgba(183, 47, 47, 0.35);
+      color: #842020;
+      background: #fff0f0;
+    }
+
+    .result {
+      padding: 16px;
+    }
+
+    .result h2,
+    .history h2 {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      letter-spacing: 0;
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .metric {
+      min-width: 0;
+      padding: 12px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--section);
+    }
+
+    .metric.wide {
+      grid-column: 1 / -1;
+    }
+
+    .metric span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.74rem;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+
+    .metric strong {
+      display: block;
+      margin-top: 6px;
+      font-size: clamp(0.92rem, 2vw, 1.1rem);
+      overflow-wrap: anywhere;
+    }
+
+    .address-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 7px;
+      border: 1px solid var(--line);
+      background: var(--field-focus);
+      color: var(--muted);
+      line-height: 1.42;
+    }
+
+    .confidence {
+      display: inline-flex;
+      margin-top: 9px;
+      padding: 6px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 900;
+      background: var(--soft);
+      color: var(--muted);
+    }
+
+    .confidence.high {
+      color: var(--good);
+      background: #eaf8f0;
+    }
+
+    .confidence.medium {
+      color: var(--warn);
+      background: #fff4dc;
+    }
+
+    .confidence.low {
+      color: var(--bad);
+      background: #ffeaea;
+    }
+
+    .result-card {
+      padding-top: 12px;
+      border-top: 1px solid var(--line);
+    }
+
+    .result-card:first-child {
+      padding-top: 0;
+      border-top: 0;
+    }
+
+    .result-card + .result-card {
+      margin-top: 14px;
+    }
+
+    .history {
+      padding: 18px;
+      background: var(--panel-alpha);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(2px);
+    }
+
+    .validator {
+      padding: 18px;
+      background: var(--panel-alpha);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(2px);
+    }
+
+    .validator-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .validator-head h2 {
+      margin: 0;
+      font-size: 1rem;
+      letter-spacing: 0;
+    }
+
+    .validator-head p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.35;
+    }
+
+    .validator-frame {
+      width: 100%;
+      min-height: 760px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+    }
+
+    .history-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .table-wrap {
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+    }
+
+    table {
+      width: 100%;
+      min-width: 900px;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th,
+    td {
+      padding: 10px 11px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      color: var(--muted);
+      background: var(--table-head);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .empty {
+      padding: 22px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .spinner {
+      width: 17px;
+      height: 17px;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      border-top-color: #fff;
+      border-radius: 999px;
+      animation: spin 700ms linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    @media (max-width: 980px) {
+      .content-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .app,
+      .history {
+        width: min(100% - 24px, 1180px);
+      }
+
+      .brand,
+      .history-head,
+      .validator-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .brand-actions {
+        justify-content: flex-start;
+      }
+
+      .grid,
+      .summary,
+      .actions {
+        grid-template-columns: 1fr;
+      }
+
+      .metric.wide {
+        grid-column: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="brand">
+      <div>
+        <h1>Coordenadas para CIOT MI</h1>
+        <p>Valide origem e destino por CEP, bairro, cidade e UF, com distancia em km entre os pontos.</p>
+      </div>
+      <div class="brand-actions">
+        <button class="button secondary" id="themeToggle" type="button" aria-pressed="false">Modo escuro</button>
+        <span class="status-pill"><span class="status-dot"></span>Uso individual</span>
+      </div>
+    </header>
+
+    <div class="content-grid">
+      <form class="panel" id="routeForm" autocomplete="on">
+        <section class="address-section">
+          <div class="section-head">
+            <h2>Endereco de origem</h2>
+            <span class="tag origin">Origem</span>
+          </div>
+          <div class="grid">
+            <div class="field">
+              <label for="originCep">CEP</label>
+              <input id="originCep" data-field="cep" data-side="origin" inputmode="numeric" maxlength="9" placeholder="00000-000" required>
+            </div>
+            <div class="field">
+              <label for="originState">Estado</label>
+              <select id="originState" data-field="estado" data-side="origin" required>
+                <option value="">UF</option>
+                <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
+                <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+                <option>GO</option><option>MA</option><option>MT</option><option>MS</option>
+                <option>MG</option><option>PA</option><option>PB</option><option>PR</option>
+                <option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+                <option>RS</option><option>RO</option><option>RR</option><option>SC</option>
+                <option>SP</option><option>SE</option><option>TO</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="originAddress">Endereco</label>
+              <input id="originAddress" data-field="endereco" data-side="origin" placeholder="Rua, avenida, rodovia..." required>
+            </div>
+            <div class="field">
+              <label for="originNumber">Numero</label>
+              <input id="originNumber" data-field="numero" data-side="origin" placeholder="Opcional">
+            </div>
+            <div class="field">
+              <label for="originDistrict">Bairro</label>
+              <input id="originDistrict" data-field="bairro" data-side="origin" placeholder="Bairro" required>
+            </div>
+            <div class="field full">
+              <label for="originCity">Cidade</label>
+              <input id="originCity" data-field="cidade" data-side="origin" placeholder="Cidade" required>
+            </div>
+          </div>
+        </section>
+
+        <section class="address-section">
+          <div class="section-head">
+            <h2>Endereco de destino</h2>
+            <span class="tag destination">Destino</span>
+          </div>
+          <div class="grid">
+            <div class="field">
+              <label for="destinationCep">CEP</label>
+              <input id="destinationCep" data-field="cep" data-side="destination" inputmode="numeric" maxlength="9" placeholder="00000-000" required>
+            </div>
+            <div class="field">
+              <label for="destinationState">Estado</label>
+              <select id="destinationState" data-field="estado" data-side="destination" required>
+                <option value="">UF</option>
+                <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
+                <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+                <option>GO</option><option>MA</option><option>MT</option><option>MS</option>
+                <option>MG</option><option>PA</option><option>PB</option><option>PR</option>
+                <option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+                <option>RS</option><option>RO</option><option>RR</option><option>SC</option>
+                <option>SP</option><option>SE</option><option>TO</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="destinationAddress">Endereco</label>
+              <input id="destinationAddress" data-field="endereco" data-side="destination" placeholder="Rua, avenida, rodovia..." required>
+            </div>
+            <div class="field">
+              <label for="destinationNumber">Numero</label>
+              <input id="destinationNumber" data-field="numero" data-side="destination" placeholder="Opcional">
+            </div>
+            <div class="field">
+              <label for="destinationDistrict">Bairro</label>
+              <input id="destinationDistrict" data-field="bairro" data-side="destination" placeholder="Bairro" required>
+            </div>
+            <div class="field full">
+              <label for="destinationCity">Cidade</label>
+              <input id="destinationCity" data-field="cidade" data-side="destination" placeholder="Cidade" required>
+            </div>
+          </div>
+        </section>
+
+        <div class="actions">
+          <button class="button" id="submitButton" type="submit">
+            <span id="buttonText">Validar origem, destino e distancia</span>
+          </button>
+          <button class="button secondary" id="clearButton" type="button">Limpar</button>
+        </div>
+
+        <div class="notice" id="notice"></div>
+      </form>
+
+      <section class="panel result" aria-live="polite">
+        <h2>Resultado da rota</h2>
+        <div class="summary">
+          <div class="metric wide">
+            <span>Distancia em linha reta</span>
+            <strong id="distanceValue">-</strong>
+          </div>
+          <div class="metric">
+            <span>Latitude origem</span>
+            <strong id="originLat">-</strong>
+          </div>
+          <div class="metric">
+            <span>Longitude origem</span>
+            <strong id="originLng">-</strong>
+          </div>
+          <div class="metric">
+            <span>Latitude destino</span>
+            <strong id="destinationLat">-</strong>
+          </div>
+          <div class="metric">
+            <span>Longitude destino</span>
+            <strong id="destinationLng">-</strong>
+          </div>
+        </div>
+
+        <div class="result-card">
+          <div class="address-box" id="originResult">Origem ainda nao consultada.</div>
+          <span class="confidence" id="originConfidence">Aguardando origem</span>
+        </div>
+
+        <div class="result-card">
+          <div class="address-box" id="destinationResult">Destino ainda nao consultado.</div>
+          <span class="confidence" id="destinationConfidence">Aguardando destino</span>
+        </div>
+      </section>
+    </div>
+
+    <section class="history">
+      <div class="history-head">
+        <h2>Consultas realizadas nesta maquina</h2>
+        <button class="button secondary" id="exportButton" type="button">Exportar CSV</button>
+      </div>
+      <div class="table-wrap" id="tableWrap">
+        <div class="empty">As rotas calculadas aparecerao aqui.</div>
+      </div>
+    </section>
+
+    <section class="validator">
+      <div class="validator-head">
+        <div>
+          <h2>Validador JSON NDD</h2>
+          <p>Use o validador oficial para colar o JSON da NDD e visualizar as indicacoes de erro geradas por ele.</p>
+        </div>
+        <a class="button secondary" href="https://validador-xml-nddcargo.vercel.app/" target="_blank" rel="noopener noreferrer">Abrir em nova aba</a>
+      </div>
+      <iframe
+        class="validator-frame"
+        title="Validador Integracao NDD Cargo"
+        src="https://validador-xml-nddcargo.vercel.app/"
+        loading="lazy"
+      ></iframe>
+    </section>
+  </div>
+
+  <script>
+    const form = document.querySelector("#routeForm");
+    const submitButton = document.querySelector("#submitButton");
+    const buttonText = document.querySelector("#buttonText");
+    const clearButton = document.querySelector("#clearButton");
+    const exportButton = document.querySelector("#exportButton");
+    const themeToggle = document.querySelector("#themeToggle");
+    const notice = document.querySelector("#notice");
+    const tableWrap = document.querySelector("#tableWrap");
+
+    const resultFields = {
+      distance: document.querySelector("#distanceValue"),
+      originLat: document.querySelector("#originLat"),
+      originLng: document.querySelector("#originLng"),
+      destinationLat: document.querySelector("#destinationLat"),
+      destinationLng: document.querySelector("#destinationLng"),
+      originResult: document.querySelector("#originResult"),
+      destinationResult: document.querySelector("#destinationResult"),
+      originConfidence: document.querySelector("#originConfidence"),
+      destinationConfidence: document.querySelector("#destinationConfidence")
+    };
+
+    const sideLabels = {
+      origin: "Origem",
+      destination: "Destino"
+    };
+
+    const routeHistory = [];
+
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      themeToggle.textContent = theme === "dark" ? "Modo claro" : "Modo escuro";
+      themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
+    }
+
+    function saveTheme(theme) {
+      try {
+        localStorage.setItem("ciot-mi-theme", theme);
+      } catch (error) {
+        return;
+      }
+    }
+
+    function loadTheme() {
+      let savedTheme = "";
+      try {
+        savedTheme = localStorage.getItem("ciot-mi-theme") || "";
+      } catch (error) {
+        savedTheme = "";
+      }
+      const systemDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      applyTheme(savedTheme || (systemDark ? "dark" : "light"));
+    }
+
+    function onlyDigits(value) {
+      return String(value || "").replace(/\D/g, "");
+    }
+
+    function normalizeText(value) {
+      return String(value || "")
+        .trim()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase();
+    }
+
+    function formatCep(value) {
+      const digits = onlyDigits(value).slice(0, 8);
+      return digits.length > 5 ? `${digits.slice(0, 5)}-${digits.slice(5)}` : digits;
+    }
+
+    function field(side, name) {
+      return document.querySelector(`[data-side="${side}"][data-field="${name}"]`);
+    }
+
+    function getAddressData(side) {
+      return {
+        side,
+        cep: field(side, "cep").value.trim(),
+        estado: field(side, "estado").value.trim(),
+        endereco: field(side, "endereco").value.trim(),
+        numero: field(side, "numero").value.trim(),
+        bairro: field(side, "bairro").value.trim(),
+        cidade: field(side, "cidade").value.trim()
+      };
+    }
+
+    function setAddressData(side, data, overwrite = false) {
+      if ((overwrite || !field(side, "endereco").value) && data.logradouro) field(side, "endereco").value = data.logradouro;
+      if ((overwrite || !field(side, "bairro").value) && data.bairro) field(side, "bairro").value = data.bairro;
+      if ((overwrite || !field(side, "cidade").value) && data.localidade) field(side, "cidade").value = data.localidade;
+      if ((overwrite || !field(side, "estado").value) && data.uf) field(side, "estado").value = data.uf;
+    }
+
+    function setNotice(message, type = "") {
+      notice.textContent = message;
+      notice.className = `notice show ${type}`.trim();
+    }
+
+    function clearNotice() {
+      notice.textContent = "";
+      notice.className = "notice";
+    }
+
+    function setLoading(isLoading) {
+      submitButton.disabled = isLoading;
+      buttonText.innerHTML = isLoading ? '<span class="spinner"></span> Consultando' : "Validar origem, destino e distancia";
+    }
+
+    function validateAddress(data) {
+      const errors = [];
+      const label = sideLabels[data.side];
+      if (onlyDigits(data.cep).length !== 8) errors.push(`${label}: informe um CEP com 8 numeros.`);
+      if (!data.estado) errors.push(`${label}: selecione o estado.`);
+      if (!data.cidade) errors.push(`${label}: informe a cidade.`);
+      if (!data.bairro) errors.push(`${label}: informe o bairro.`);
+      if (!data.endereco) errors.push(`${label}: informe o endereco.`);
+      return errors;
+    }
+
+    async function fetchCepData(cep) {
+      const digits = onlyDigits(cep);
+      if (digits.length !== 8) return null;
+      const response = await fetch(`https://viacep.com.br/ws/${digits}/json/`);
+      if (!response.ok) throw new Error("Nao foi possivel consultar o CEP.");
+      const data = await response.json();
+      if (data.erro) throw new Error("CEP nao encontrado.");
+      return data;
+    }
+
+    function mergeCepData(data, cepData) {
+      if (!cepData) return data;
+      return {
+        ...data,
+        cep: data.cep || cepData.cep || "",
+        endereco: cepData.logradouro || data.endereco,
+        bairro: cepData.bairro || data.bairro,
+        cidade: cepData.localidade || data.cidade,
+        estado: cepData.uf || data.estado
+      };
+    }
+
+    function compareCepWithForm(cepData, formData) {
+      const warnings = [];
+      const label = sideLabels[formData.side];
+      if (!cepData) return warnings;
+      if (formData.estado && cepData.uf && formData.estado !== cepData.uf) {
+        warnings.push(`${label}: o CEP pertence ao estado ${cepData.uf}.`);
+      }
+      if (formData.cidade && cepData.localidade && normalizeText(formData.cidade) !== normalizeText(cepData.localidade)) {
+        warnings.push(`${label}: o CEP pertence a cidade ${cepData.localidade}.`);
+      }
+      if (formData.bairro && cepData.bairro && normalizeText(formData.bairro) !== normalizeText(cepData.bairro)) {
+        warnings.push(`${label}: o bairro do CEP aparece como ${cepData.bairro}.`);
+      }
+      if (formData.endereco && cepData.logradouro) {
+        const typedStreet = normalizeText(formData.endereco);
+        const cepStreet = normalizeText(cepData.logradouro);
+        if (!typedStreet.includes(cepStreet) && !cepStreet.includes(typedStreet)) {
+          warnings.push(`${label}: o logradouro do CEP aparece como ${cepData.logradouro}.`);
+        }
+      }
+      return warnings;
+    }
+
+    function compactAddress(data) {
+      return [data.endereco, data.bairro, data.cidade, data.estado, formatCep(data.cep), "Brasil"]
+        .filter(Boolean)
+        .join(", ");
+    }
+
+    function buildSearchAttempts(data) {
+      const cep = onlyDigits(data.cep);
+      const formattedCep = formatCep(data.cep);
+      const street = data.endereco;
+      const base = [data.bairro, data.cidade, data.estado, "Brasil"].filter(Boolean).join(", ");
+      return [
+        { label: "logradouro-bairro-cidade-uf-cep", params: { q: [street, data.bairro, data.cidade, data.estado, formattedCep, "Brasil"].filter(Boolean).join(", ") } },
+        { label: "logradouro-cidade-uf-cep", params: { q: [street, data.cidade, data.estado, formattedCep, "Brasil"].filter(Boolean).join(", ") } },
+        { label: "cep-cidade-uf", params: { q: [formattedCep || cep, data.cidade, data.estado, "Brasil"].filter(Boolean).join(", ") } },
+        { label: "bairro-cidade-uf", params: { q: base } },
+        { label: "cidade-uf", params: { city: data.cidade, state: data.estado, country: "Brasil" } }
+      ];
+    }
+
+    async function nominatimSearch(params) {
+      const searchParams = new URLSearchParams({
+        format: "jsonv2",
+        addressdetails: "1",
+        limit: "1",
+        countrycodes: "br",
+        ...params
+      });
+      const response = await fetch(`https://nominatim.openstreetmap.org/search?${searchParams.toString()}`, {
+        headers: { "Accept": "application/json" }
+      });
+      if (!response.ok) throw new Error("Nao foi possivel consultar o servico de mapa.");
+      return response.json();
+    }
+
+    async function geocodeAddress(data) {
+      const attempts = buildSearchAttempts(data);
+      for (const attempt of attempts) {
+        const results = await nominatimSearch(attempt.params);
+        if (results.length) {
+          return { ...results[0], attempt: attempt.label };
+        }
+      }
+      throw new Error(`${sideLabels[data.side]}: endereco nao localizado no mapa. Confira CEP, bairro, cidade e UF.`);
+    }
+
+    function confidenceFrom(result, warnings) {
+      if (warnings.length) return "medium";
+      if (result.attempt === "logradouro-bairro-cidade-uf-cep" || result.attempt === "logradouro-cidade-uf-cep") return "high";
+      if (result.attempt === "cep-cidade-uf" || result.attempt === "bairro-cidade-uf") return "medium";
+      return "low";
+    }
+
+    function confidenceLabel(level) {
+      if (level === "high") return "Confianca alta";
+      if (level === "medium") return "Confianca media";
+      return "Confianca baixa";
+    }
+
+    async function resolveAddress(side) {
+      let data = getAddressData(side);
+      let cepData = null;
+      if (onlyDigits(data.cep).length === 8) {
+        cepData = await fetchCepData(data.cep);
+        setAddressData(side, cepData, true);
+        data = mergeCepData(getAddressData(side), cepData);
+      }
+
+      const errors = validateAddress(data);
+      if (errors.length) throw new Error(errors.join(" "));
+
+      const warnings = compareCepWithForm(cepData, data);
+      const geo = await geocodeAddress(data);
+      return {
+        side,
+        input: compactAddress(data),
+        cep: formatCep(data.cep),
+        endereco: data.endereco,
+        bairro: data.bairro,
+        cidade: data.cidade,
+        estado: data.estado,
+        enderecoValidado: geo.display_name,
+        latitude: Number(geo.lat),
+        longitude: Number(geo.lon),
+        confianca: confidenceFrom(geo, warnings),
+        warnings
+      };
+    }
+
+    function distanceKm(origin, destination) {
+      const radius = 6371;
+      const lat1 = origin.latitude * Math.PI / 180;
+      const lat2 = destination.latitude * Math.PI / 180;
+      const deltaLat = (destination.latitude - origin.latitude) * Math.PI / 180;
+      const deltaLng = (destination.longitude - origin.longitude) * Math.PI / 180;
+      const a = Math.sin(deltaLat / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(deltaLng / 2) ** 2;
+      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+      return radius * c;
+    }
+
+    function updateResult(origin, destination, distance) {
+      resultFields.distance.textContent = `${distance.toFixed(2)} km`;
+      resultFields.originLat.textContent = origin.latitude.toFixed(7);
+      resultFields.originLng.textContent = origin.longitude.toFixed(7);
+      resultFields.destinationLat.textContent = destination.latitude.toFixed(7);
+      resultFields.destinationLng.textContent = destination.longitude.toFixed(7);
+      resultFields.originResult.textContent = origin.enderecoValidado;
+      resultFields.destinationResult.textContent = destination.enderecoValidado;
+      resultFields.originConfidence.textContent = confidenceLabel(origin.confianca);
+      resultFields.destinationConfidence.textContent = confidenceLabel(destination.confianca);
+      resultFields.originConfidence.className = `confidence ${origin.confianca}`;
+      resultFields.destinationConfidence.className = `confidence ${destination.confianca}`;
+    }
+
+    function renderHistory() {
+      if (!routeHistory.length) {
+        tableWrap.innerHTML = '<div class="empty">As rotas calculadas aparecerao aqui.</div>';
+        return;
+      }
+
+      const rows = routeHistory.map((item) => `
+        <tr>
+          <td>${escapeHtml(item.origin.input)}</td>
+          <td>${escapeHtml(item.destination.input)}</td>
+          <td>${item.origin.latitude.toFixed(7)}, ${item.origin.longitude.toFixed(7)}</td>
+          <td>${item.destination.latitude.toFixed(7)}, ${item.destination.longitude.toFixed(7)}</td>
+          <td>${item.distance.toFixed(2)} km</td>
+          <td>${confidenceLabel(item.origin.confianca)} / ${confidenceLabel(item.destination.confianca)}</td>
+        </tr>
+      `).join("");
+
+      tableWrap.innerHTML = `
+        <table>
+          <thead>
+            <tr>
+              <th>Origem</th>
+              <th>Destino</th>
+              <th>Lat/Lon Origem</th>
+              <th>Lat/Lon Destino</th>
+              <th>Distancia</th>
+              <th>Confianca</th>
+            </tr>
+          </thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function exportCsv() {
+      if (!routeHistory.length) {
+        setNotice("Faca pelo menos uma consulta antes de exportar.", "warn");
+        return;
+      }
+
+      const header = [
+        "origem",
+        "origem_latitude",
+        "origem_longitude",
+        "destino",
+        "destino_latitude",
+        "destino_longitude",
+        "distancia_km",
+        "confianca_origem",
+        "confianca_destino"
+      ];
+      const lines = routeHistory.map((item) => [
+        item.origin.input,
+        item.origin.latitude.toFixed(7),
+        item.origin.longitude.toFixed(7),
+        item.destination.input,
+        item.destination.latitude.toFixed(7),
+        item.destination.longitude.toFixed(7),
+        item.distance.toFixed(2),
+        confidenceLabel(item.origin.confianca),
+        confidenceLabel(item.destination.confianca)
+      ].map((value) => `"${String(value).replace(/"/g, '""')}"`).join(","));
+
+      const blob = new Blob([[header.join(","), ...lines].join("\n")], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "ciot-coordenadas-distancia.csv";
+      link.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.querySelectorAll('[data-field="cep"]').forEach((input) => {
+      input.addEventListener("input", () => {
+        input.value = formatCep(input.value);
+      });
+
+      input.addEventListener("blur", async () => {
+        if (onlyDigits(input.value).length !== 8) return;
+        try {
+          const data = await fetchCepData(input.value);
+          setAddressData(input.dataset.side, data, true);
+          setNotice(`${sideLabels[input.dataset.side]}: CEP encontrado e dados preenchidos.`, "good");
+        } catch (error) {
+          setNotice(`${sideLabels[input.dataset.side]}: ${error.message}`, "bad");
+        }
+      });
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      clearNotice();
+
+      const initialOrigin = getAddressData("origin");
+      const initialDestination = getAddressData("destination");
+      const initialErrors = [...validateAddress(initialOrigin), ...validateAddress(initialDestination)];
+      if (initialErrors.length) {
+        setNotice(initialErrors.join(" "), "bad");
+        return;
+      }
+
+      setLoading(true);
+      try {
+        const origin = await resolveAddress("origin");
+        const destination = await resolveAddress("destination");
+        const distance = distanceKm(origin, destination);
+        const warnings = [...origin.warnings, ...destination.warnings];
+
+        routeHistory.unshift({ origin, destination, distance });
+        updateResult(origin, destination, distance);
+        renderHistory();
+
+        if (warnings.length) {
+          setNotice(`Rota calculada, mas confira: ${warnings.join(" ")}`, "warn");
+        } else {
+          setNotice("Origem, destino e distancia calculados com sucesso.", "good");
+        }
+      } catch (error) {
+        setNotice(error.message, "bad");
+      } finally {
+        setLoading(false);
+      }
+    });
+
+    clearButton.addEventListener("click", () => {
+      form.reset();
+      clearNotice();
+      resultFields.distance.textContent = "-";
+      resultFields.originLat.textContent = "-";
+      resultFields.originLng.textContent = "-";
+      resultFields.destinationLat.textContent = "-";
+      resultFields.destinationLng.textContent = "-";
+      resultFields.originResult.textContent = "Origem ainda nao consultada.";
+      resultFields.destinationResult.textContent = "Destino ainda nao consultado.";
+      resultFields.originConfidence.textContent = "Aguardando origem";
+      resultFields.destinationConfidence.textContent = "Aguardando destino";
+      resultFields.originConfidence.className = "confidence";
+      resultFields.destinationConfidence.className = "confidence";
+      field("origin", "cep").focus();
+    });
+
+    exportButton.addEventListener("click", exportCsv);
+
+    themeToggle.addEventListener("click", () => {
+      const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      saveTheme(nextTheme);
+      applyTheme(nextTheme);
+    });
+
+    loadTheme();
+
+  </script>
+</body>
+</html>
